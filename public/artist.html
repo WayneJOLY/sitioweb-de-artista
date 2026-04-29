@@ -3,78 +3,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biografía - Opak MNG</title>
+    <meta name="description" content="Biografía de Opak MNG - Rapero haitiano de Puerto Príncipe.">
+    <title>Opak MNG - Biografía</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">OPAK MNG</a>
-        <ul class="nav-links">
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="artist.html" class="active">Biografía</a></li>
-            <li><a href="discografia.html">Discografía</a></li>
-            <li><a href="multimedia.html">Multimedia</a></li>
-            <li><a href="conciertos.html">Conciertos</a></li>
-            <li><a href="blog.html">Noticias</a></li>
-            <li><a href="contact.html">Contacto</a></li>
-        </ul>
-        <div class="nav-actions">
-            <button class="theme-toggle" aria-label="Cambiar tema">🌙</button>
-            <a href="login.html" class="btn btn-primary nav-cta">Acceso</a>
-        </div>
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
+    <a href="#main-content" class="skip-link">Ir al contenido principal</a>
 
-    <main>
-        <section class="hero">
+    <header class="header">
+        <nav class="navbar" role="navigation" aria-label="Navegación principal">
+            <a href="index.html" class="logo" aria-label="Opak MNG - Inicio">OPAK MNG</a>
+            
+            <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="main-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="artist.html" class="active">Biografía</a></li>
+                <li><a href="discografia.html">Discografía</a></li>
+                <li><a href="multimedia.html">Multimedia</a></li>
+                <li><a href="conciertos.html">Conciertos</a></li>
+                <li><a href="blog.html">Noticias</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="hero bio-hero">
+            <div class="hero-bg"></div>
             <div class="container">
-                <h1>Opak MNG</h1>
-                <p>Artista de rap argentino que transforma las calles en letras y la realidad en música.</p>
-                <a href="contact.html" class="btn btn-primary">Trabaja con nosotros</a>
+                <div class="bio-header">
+                    <div class="artist-image">OPAK<br>MNG</div>
+                    <div class="hero-content">
+                        <h1>OPAK MNG</h1>
+                        <p class="hero-tagline">"La voz de las calles, la voz del mundo"</p>
+                        <p>Soy un rapero haitiano. Soy una voz que clama por su país. Soy una fe que no se doblega.</p>
+                        <div class="hero-buttons">
+                            <a href="multimedia.html" class="btn btn-primary">Escuchar música</a>
+                            <a href="conciertos.html" class="btn btn-secondary">Ver shows</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="section">
+        <section class="section story-section" aria-labelledby="story-title">
             <div class="container">
-                <h2 class="section-title">Línea de Tiempo</h2>
-                <div class="grid grid-2">
-                    <div class="card">
-                        <h4>2018</h4>
-                        <p>Primeras presentaciones en escenarios locales de Buenos Aires</p>
+                <h2 id="story-title" class="section-title">Mi Historia</h2>
+                <div class="story-content">
+                    <div class="story-text">
+                        <p class="story-intro">Crecí en Puerto Príncipe. Allí comenzó todo.</p>
+                        
+                        <p>De niño, escuchaba música en las calles. Niños jugando, adultos cantando. Era una ciudad que hacía música, que gritaba. Crecí con ese sonido.</p>
+                        
+                        <p>Empecé a rapear cuando tenía 14 años. Una guitarra en las manos, un cuaderno. Escribí mi primera frase: <em>"Nunca me rendí, me levanté."</em> Era el inicio. Pero era mi voz.</p>
+                        
+                        <p>Soñaba con que los haitianos escucharan mi nombre. No lo hacía por dinero. Lo hacía por fe. Para la gente como yo, que viene de las calles, que no tiene nada.</p>
                     </div>
-                    <div class="card">
-                        <h4>2020</h4>
-                        <p>Lanzamiento del primer EP "Versos de Barrio"</p>
+                    <div class="story-quote">
+                        <blockquote>
+                            <p>"No es el dinero lo que hace grande a una persona. Es la fe."</p>
+                            <cite>— OPAK MNG</cite>
+                        </blockquote>
                     </div>
-                    <div class="card">
-                        <h4>2022</h4>
-                        <p>Colaboración con artistas emergentes de la escena rap latinoamericana</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section influences-section" aria-labelledby="influences-title">
+            <div class="container">
+                <h2 id="influences-title" class="section-title">Mis Influencias</h2>
+                <p class="section-subtitle">La música es herencia. Esto es lo que escuché creciendo.</p>
+                
+                <div class="influences-grid">
+                    <article class="influence-card">
+                        <span class="influence-icon">🎤</span>
+                        <h3>WYCLE JEAN</h3>
+                        <p>El rey. Él me enseñó que el rap puede tener voz. Fue quien me mostró que las palabras pueden significar.</p>
+                    </article>
+                    
+                    <article class="influence-card">
+                        <span class="influence-icon">🎤</span>
+                        <h3>MAESTRO</h3>
+                        <p>Rap Haitiano. Crecí escuchándolo. Su estilo, su lengua, su forma de enviar el mensaje.</p>
+                    </article>
+                    
+                    <article class="influence-card">
+                        <span class="influence-icon">🎤</span>
+                        <h3>2 SHOT</h3>
+                        <p>Un hermano. Una colaboración. Crecimos juntos.</p>
+                    </article>
+                    
+                    <article class="influence-card">
+                        <span class="influence-icon">🎤</span>
+                        <h3>NAS</h3>
+                        <p>Una leyenda. Me enseñó que el rap puede trascender el tiempo.</p>
+                    </article>
+                    
+                    <article class="influence-card">
+                        <span class="influence-icon">🎤</span>
+                        <h3>2PAC</h3>
+                        <p>Una lección. Una forma de ver la vida. Sus palabras siguen vivas.</p>
+                    </article>
+                    
+                    <article class="influence-card">
+                        <span class="influence-icon">🎤</span>
+                        <h3>BOB MARLEY</h3>
+                        <p>La fe en ritmo. La música puede cambiar el mundo. Él me hizo creer.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section timeline-section" aria-labelledby="timeline-title">
+            <div class="container">
+                <h2 id="timeline-title" class="section-title">Línea del Tiempo</h2>
+                <p class="section-subtitle">Desde 2018 hasta hoy. Un viaje.</p>
+                
+                <div class="timeline">
+                    <article class="timeline-item">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-content">
+                            <h3>AKÈ NOU (VOIX OU)</h3>
+                            <p>Último álbum. 10 canciones que representan todo. El país, las mujeres, la vida.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h3>GIRA MUNDIAL</h3>
+                            <p>30+ shows en 10 países. Llevamos la música haitiana a everywhere.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-content">
+                            <h3>POV WE</h3>
+                            <p>Primer álbum oficial. 8 canciones. Un punto de vista.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-content">
+                            <h3>MIAMI / NUEVA YORK</h3>
+                            <p>Experiencia en EE.UU. Fue un sueño.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-content">
+                            <h3>MNBA (EP)</h3>
+                            <p>Primer proyecto oficial. Encontré mi voz.</p>
+                        </div>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-content">
+                            <h3>COMIENZO</h3>
+                            <p>Empecé a hacer música. Fue un sueño.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section mission-section" aria-labelledby="mission-title">
+            <div class="container">
+                <h2 id="mission-title" class="section-title">Mi Misión</h2>
+                
+                <div class="mission-grid">
+                    <article class="mission-card">
+                        <h3>1. LA VOZ DEL PAÍS</h3>
+                        <p>Para los que no tienen voz. Para los jóvenes de las calles que creen que nada es posible. Quiero que escuchen: "Sí se puede."</p>
+                    </article>
+                    
+                    <article class="mission-card">
+                        <h3>2. PRESERVAR LA LENGUA</h3>
+                        <p>Mi criollo haitiano. Es el idioma de mi madre. Lo usaré hasta que el mundo lo escuche. Es herencia.</p>
+                    </article>
+                    
+                    <article class="mission-card">
+                        <h3>3. HACER MÚSICA</h3>
+                        <p>No por dinero. Por fe. La música puede cambiar corazones. La música puede cambiar mentes. La música puede cambiar el mundo.</p>
+                    </article>
+                </div>
+                
+                <div class="mission-quote">
+                    <blockquote>
+                        <p>"No rapeo por dinero. Rapeo por tu corazón. Rapeo para los que cayeron, para los que se levantaron, para los que aún no se han levantado."</p>
+                        <cite>— OPAK MNG</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section class="section stats-section" aria-labelledby="stats-title">
+            <div class="container">
+                <h2 id="stats-title" class="section-title">Números</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">8+</span>
+                        <span class="stat-label">AÑOS</span>
                     </div>
-                    <div class="card">
-                        <h4>2024</h4>
-                        <p>Gira nacional con más de 20 conciertos</p>
+                    <div class="stat-card">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">ÁLBUMES</span>
                     </div>
+                    <div class="stat-card">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">SHOWS</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">2M+</span>
+                        <span class="stat-label">REPROD.</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">PAÍSES</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">FANS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta" aria-labelledby="cta-title">
+            <div class="container">
+                <h2 id="cta-title">¿Quieres Conectar?</h2>
+                <p class="cta-subtitle">¿Hacer una colaboración? ¿Un show? Escríbenos.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">Contacto</a>
+                    <a href="multimedia.html" class="btn btn-secondary">Escuchar música</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container footer-content">
-            <div class="footer-links">
-                <a href="index.html">Inicio</a>
-                <a href="artist.html">Biografía</a>
-                <a href="multimedia.html">Multimedia</a>
-                <a href="contact.html">Contacto</a>
-            </div>
+            <nav aria-label="Navegación del pie">
+                <div class="footer-links">
+                    <a href="index.html">Inicio</a>
+                    <a href="artist.html">Biografía</a>
+                    <a href="multimedia.html">Multimedia</a>
+                    <a href="contact.html">Contacto</a>
+                </div>
+            </nav>
             <div class="social-links">
-                <a href="#">FB</a>
-                <a href="#">IG</a>
-                <a href="#">YT</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
             </div>
             <p class="copyright">&copy; 2026 Opak MNG. Todos los derechos reservados.</p>
         </div>

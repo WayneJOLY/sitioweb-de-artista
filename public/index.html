@@ -3,135 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio - Opak MNG</title>
+    <meta name="description" content="Opak MNG - Rapero haitiano. Música urbana auténtica de Puerto Príncipe al mundo.">
+    <title>Opak MNG - Inicio</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">OPAK MNG</a>
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Inicio</a></li>
-            <li><a href="artist.html">Biografía</a></li>
-            <li><a href="discografia.html">Discografía</a></li>
-            <li><a href="multimedia.html">Multimedia</a></li>
-            <li><a href="conciertos.html">Conciertos</a></li>
-            <li><a href="blog.html">Noticias</a></li>
-            <li><a href="contact.html">Contacto</a></li>
-        </ul>
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
+    <a href="#main-content" class="skip-link">Ir al contenido principal</a>
 
-    <main>
-        <section class="hero">
-            <div class="hero-bg"></div>
+    <header class="header">
+        <nav class="navbar" role="navigation" aria-label="Navegación principal">
+            <a href="index.html" class="logo" aria-label="Opak MNG - Inicio">OPAK MNG</a>
+            
+            <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="main-menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="artist.html">Biografía</a></li>
+                <li><a href="discografia.html">Discografía</a></li>
+                <li><a href="multimedia.html">Multimedia</a></li>
+                <li><a href="conciertos.html">Conciertos</a></li>
+                <li><a href="blog.html">Noticias</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-bg" aria-hidden="true"></div>
             <div class="container">
                 <div class="hero-content">
-                    <span class="hero-tag">NUEVO ÁLBUBM 2026</span>
-                    <h1>OPAK MNG</h1>
-                    <p class="hero-tagline">"Desde Puerto Príncipe a conquistar el mundo"</p>
+                    <span class="hero-tag">Nuevo Álbum 2026</span>
+                    <h1 id="hero-title">OPAK MNG</h1>
+                    <p class="hero-tagline">"De las calles de Puerto Príncipe a conquistar el mundo"</p>
                     <div class="hero-buttons">
-                        <a href="https://spotify.com" class="btn btn-primary" target="_blank">ESCUCHAR AHORA</a>
-                        <a href="https://instagram.com" class="btn btn-secondary">SEGUIR</a>
+                        <a href="https://spotify.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Escuchar ahora</a>
+                        <a href="https://instagram.com" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Seguir</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section latest-release">
+        <section class="section latest-release" aria-labelledby="release-title">
             <div class="container">
-                <h2 class="section-title">ÚLTIMO LANZAMIENTO</h2>
+                <h2 id="release-title" class="section-title">Último Lanzamiento</h2>
                 <div class="grid grid-2">
                     <div class="release-cover">
-                        <div class="album-placeholder">PORTADA</div>
+                        <div class="album-placeholder" role="img" aria-label="Álbum AKÈ NOU">🎵</div>
                     </div>
                     <div class="release-info">
                         <h3>AKÈ NOU (VOIX OU)</h3>
-                        <p>10 tracks全新mizisyon kite soti nan Pòtoprens. Misyon nou: fè wè touye lemond lan sa wi ye.</p>
+                        <p>10 canciones que nacieron en las calles de Puerto Príncipe. Mi misión: que el mundo escuche la voz de Haiti.</p>
                         <div class="release-links">
-                            <a href="https://spotify.com" class="btn btn-primary">SPOTIFY</a>
-                            <a href="https://youtube.com" class="btn btn-secondary">YOUTUBE</a>
+                            <a href="https://spotify.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Spotify</a>
+                            <a href="https://youtube.com" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">YouTube</a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section music-preview">
+        <section class="section music-preview" aria-labelledby="songs-title">
             <div class="container">
-                <h2 class="section-title">TOP CANCIONES</h2>
-                <div class="track-list">
-                    <div class="track-item">
+                <h2 id="songs-title" class="section-title">Canciones Populares</h2>
+                <div class="track-list" role="list">
+                    <article class="track-item" role="listitem">
                         <span class="track-number">01</span>
                         <div class="track-info">
                             <h4>POToprens</h4>
-                            <p>Akè Nou | 3:45</p>
+                            <p>Álbum: Akè Nou | 3:45</p>
                         </div>
-                        <a href="#" class="btn-play">▶</a>
-                    </div>
-                    <div class="track-item">
+                        <a href="#" class="btn-play" aria-label="Reproducir POToprens" role="button">▶</a>
+                    </article>
+                    <article class="track-item" role="listitem">
                         <span class="track-number">02</span>
                         <div class="track-info">
                             <h4>Tanpri</h4>
-                            <p>Akè Nou | 4:12</p>
+                            <p>Álbum: Akè Nou | 4:12</p>
                         </div>
-                        <a href="#" class="btn-play">▶</a>
-                    </div>
-                    <div class="track-item">
+                        <a href="#" class="btn-play" aria-label="Reproducir Tanpri" role="button">▶</a>
+                    </article>
+                    <article class="track-item" role="listitem">
                         <span class="track-number">03</span>
                         <div class="track-info">
                             <h4>Fè Wap</h4>
-                            <p>Akè Nou | 3:30</p>
+                            <p>Álbum: Akè Nou | 3:30</p>
                         </div>
-                        <a href="#" class="btn-play">▶</a>
-                    </div>
-                    <div class="track-item">
+                        <a href="#" class="btn-play" aria-label="Reproducir Fè Wap" role="button">▶</a>
+                    </article>
+                    <article class="track-item" role="listitem">
                         <span class="track-number">04</span>
                         <div class="track-info">
                             <h4>M pa janm</h4>
-                            <p>Akè Nou | 4:05</p>
+                            <p>Álbum: Akè Nou | 4:05</p>
                         </div>
-                        <a href="#" class="btn-play">▶</a>
-                    </div>
+                        <a href="#" class="btn-play" aria-label="Reproducir M pa janm" role="button">▶</a>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section class="section videos-section">
+        <section class="section videos-section" aria-labelledby="videos-title">
             <div class="container">
-                <h2 class="section-title">VÍDEOS</h2>
+                <h2 id="videos-title" class="section-title">Videos</h2>
                 <div class="grid grid-2">
-                    <div class="video-card">
-                        <div class="video-placeholder">VIDEO OFICIAL</div>
-                        <h3>POToprens - Official Video</h3>
-                    </div>
-                    <div class="video-card">
-                        <div class="video-placeholder">LYRIC VIDEO</div>
+                    <article class="video-card">
+                        <div class="video-placeholder" role="img" aria-label="Video oficial de POToprens">▶</div>
+                        <h3>POToprens - Video Oficial</h3>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-placeholder" role="img" aria-label="Video lyric de Tanpri">▶</div>
                         <h3>Tanpri - Lyric Video</h3>
-                    </div>
+                    </article>
                 </div>
                 <div class="section-footer">
-                    <a href="multimedia.html" class="btn btn-primary">VER TODOS LOS VÍDEOS</a>
+                    <a href="multimedia.html" class="btn btn-primary">Ver todos los videos</a>
                 </div>
             </div>
         </section>
 
-        <section class="section about-preview">
+        <section class="section about-preview" aria-labelledby="about-title">
             <div class="container">
-                <h2 class="section-title">SOBRE OPAK MNG</h2>
+                <h2 id="about-title" class="section-title">Sobre Opak MNG</h2>
                 <div class="grid grid-2">
                     <div class="about-text">
-                        <p>Opak MNG se yon rapè ayisyen ki soti nan Potoprens. Li transforme ri yo an mo ak lavi reèl an mizik.</p>
-                        <p>Apati 2018, li fè wout li nan chèn rap karibyen. Milioni stre.done sou tout platfòm. De gwo zansiyen.</p>
+                        <p>Opak MNG es un rapero haitiano que nació en Puerto Príncipe. Transforma las calles en letras y la realidad en música.</p>
+                        <p>Desde 2018, ha abierto camino en la escena del rap caribeño. Millones de reproducciones en todas las plataformas. Dos álbumes principales.</p>
                         <ul class="highlights">
-                            <li><strong>5+ zan eksperyans</strong> nan endistri mizik</li>
-                            <li><strong>Estil inik</strong> Kreol + rap ameriken</li>
-                            <li><strong>Enpak</strong> sou jèn Ayisyen nan tout Lemonn lan</li>
+                            <li><strong>5+ años de experiencia</strong> en la industria musical</li>
+                            <li><strong>Estilo único</strong> - Criollo haitiano + rap americano</li>
+                            <li><strong>Impacto</strong> en jóvenes haitianos alrededor del mundo</li>
                         </ul>
-                        <a href="artist.html" class="btn btn-secondary">LÈ POU MWEN</a>
+                        <a href="artist.html" class="btn btn-secondary">Leer más</a>
                     </div>
                     <div class="about-stats">
                         <div class="stat-item">
@@ -140,91 +147,98 @@
                         </div>
                         <div class="stat-item">
                             <span class="stat-number">2M+</span>
-                            <span class="stat-label">STREAMS</span>
+                            <span class="stat-label">REPRODUCCIONES</span>
                         </div>
                         <div class="stat-item">
                             <span class="stat-number">100+</span>
-                            <span class="stat-label">SHOWS</span>
+                            <span class="stat-label">CONCIERTOS</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section concerts-preview">
+        <section class="section concerts-preview" aria-labelledby="concerts-title">
             <div class="container">
-                <h2 class="section-title">PWÒCHENN KONSÈ</h2>
+                <h2 id="concerts-title" class="section-title">Próximos Conciertos</h2>
                 <div class="concert-list">
-                    <div class="concert-item">
+                    <article class="concert-item">
                         <div class="concert-date">
                             <span class="date-day">15</span>
-                            <span class="date-month">ME</span>
+                            <span class="date-month">MAY</span>
                         </div>
                         <div class="concert-info">
                             <h4>Fête de la Musique</h4>
-                            <p>Port-au-Prince, Haïti</p>
+                            <p>Puerto Príncipe, Haiti</p>
                         </div>
-                        <a href="#" class="btn btn-primary">BIT</a>
-                    </div>
-                    <div class="concert-item">
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </article>
+                    <article class="concert-item">
                         <div class="concert-date">
                             <span class="date-day">22</span>
-                            <span class="date-month">ME</span>
+                            <span class="date-month">MAY</span>
                         </div>
                         <div class="concert-info">
                             <h4>Karibbean Fest</h4>
-                            <p>Miami, USA</p>
+                            <p>Miami, EE.UU.</p>
                         </div>
-                        <a href="#" class="btn btn-primary">BIT</a>
-                    </div>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </article>
                 </div>
                 <div class="section-footer">
-                    <a href="conciertos.html" class="btn btn-secondary">WÈ TOUT SHOWS LA</a>
+                    <a href="conciertos.html" class="btn btn-secondary">Ver todos los conciertos</a>
                 </div>
             </div>
         </section>
 
-        <section class="section collaborations">
+        <section class="section collaborations" aria-labelledby="collab-title">
             <div class="container">
-                <h2 class="section-title">KOLABORASYON</h2>
+                <h2 id="collab-title" class="section-title">Colaboraciones</h2>
                 <div class="collab-logos">
                     <span>MAESTRO</span>
-                    <span>DE九条</span>
+                    <span>2 SHOT</span>
                     <span>BASTAR</span>
                     <span>ZOUK</span>
                 </div>
             </div>
         </section>
 
-        <section class="section cta">
+        <section class="section cta" aria-labelledby="cta-title">
             <div class="container">
-                <h2>KLIKK, SWIV, BIL</h2>
-                <p class="cta-subtitle">Wap pare pou tande nuan? Wap vle fè yon show? Voye mesaj la!</p>
+                <h2 id="cta-title">Escucha, Sigue, Contrata</h2>
+                <p class="cta-subtitle">¿Listo para escuchar? ¿Quieres un show? ¡Escríbenos!</p>
                 <div class="cta-buttons">
-                    <a href="https://spotify.com" class="btn btn-primary" target="_blank">SPOTIFY</a>
-                    <a href="https://instagram.com" class="btn btn-primary" target="_blank">INSTAGRAM</a>
-                    <a href="contact.html" class="btn btn-secondary">BOOKING</a>
+                    <a href="https://spotify.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Spotify</a>
+                    <a href="https://instagram.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="contact.html" class="btn btn-secondary">Contratar</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container footer-content">
-            <div class="footer-links">
-                <a href="index.html">Inicio</a>
-                <a href="artist.html">Biografía</a>
-                <a href="multimedia.html">Multimedia</a>
-                <a href="contact.html">Contacto</a>
-            </div>
+            <nav aria-label="Navegación del pie">
+                <div class="footer-links">
+                    <a href="index.html">Inicio</a>
+                    <a href="artist.html">Biografía</a>
+                    <a href="multimedia.html">Multimedia</a>
+                    <a href="contact.html">Contacto</a>
+                </div>
+            </nav>
             <div class="social-links">
-                <a href="#">FB</a>
-                <a href="#">IG</a>
-                <a href="#">YT</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
             </div>
             <p class="copyright">&copy; 2026 Opak MNG. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <div class="floating-cta" aria-label="Acciones rápidas">
+        <a href="https://spotify.com" class="float-btn" target="_blank" rel="noopener noreferrer" aria-label="Escuchar en Spotify">🎧</a>
+        <a href="contact.html" class="float-btn float-btn-primary" aria-label="Contratar show">🎤</a>
+    </div>
 
     <script src="assets/js/main.js"></script>
 </body>

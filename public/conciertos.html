@@ -3,218 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conciertos - Opak MNG</title>
+    <meta name="description" content="Próximos conciertos y shows de Opak MNG.">
+    <title>Opak MNG - Conciertos</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">OPAK MNG</a>
-        <ul class="nav-links">
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="artist.html">Biografía</a></li>
-            <li><a href="discografia.html">Discografía</a></li>
-            <li><a href="multimedia.html">Multimedia</a></li>
-            <li><a href="conciertos.html" class="active">Conciertos</a></li>
-            <li><a href="blog.html">Noticias</a></li>
-            <li><a href="contact.html">Contacto</a></li>
-        </ul>
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
+    <a href="#main-content" class="skip-link">Ir al contenido principal</a>
 
-    <main>
+    <header class="header">
+        <nav class="navbar" role="navigation" aria-label="Navegación principal">
+            <a href="index.html" class="logo" aria-label="Opak MNG - Inicio">OPAK MNG</a>
+            
+            <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="main-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="artist.html">Biografía</a></li>
+                <li><a href="discografia.html">Discografía</a></li>
+                <li><a href="multimedia.html">Multimedia</a></li>
+                <li><a href="conciertos.html" class="active">Conciertos</a></li>
+                <li><a href="blog.html">Noticias</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
         <section class="hero">
             <div class="container">
-                <h1>KONSÈ</h1>
-                <p>Vire tè a. Fè yon ti danje. Wèdi. Sote. Kouri. Men pa chape.</p>
+                <h1>CONCIERTOS</h1>
+                <p>Muévete. Date un gustazo. Baila. Correr. Pero no huyas.</p>
             </div>
         </section>
 
-        <section class="section upcoming-shows">
+        <section class="section upcoming-shows" aria-labelledby="upcoming-title">
             <div class="container">
-                <h2 class="section-title">PWÒCHENN SHOWS</h2>
+                <h2 id="upcoming-title" class="section-title">PRÓXIMOS SHOWS</h2>
                 
                 <div class="events-list">
-                    <div class="event-card">
+                    <article class="event-card">
                         <div class="event-date">
                             <span class="date-day">15</span>
-                            <span class="date-month">ME</span>
+                            <span class="date-month">MAY</span>
                         </div>
                         <div class="event-details">
                             <h3>FIESTON 2026</h3>
-                            <p class="event-location">📍 Kariblack, Pòtoprens Haïti</p>
-                            <p class="event-time">20:00 | Pòt ouvè 19:00</p>
+                            <p class="event-location">📍 Kariblack, Puerto Príncipe Haiti</p>
+                            <p class="event-time">20:00 | Puertas 19:00</p>
                         </div>
-                        <a href="#" class="btn btn-primary">BIT</a>
-                    </div>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </article>
 
-                    <div class="event-card">
+                    <article class="event-card">
                         <div class="event-date">
                             <span class="date-day">22</span>
-                            <span class="date-month">ME</span>
+                            <span class="date-month">MAY</span>
                         </div>
                         <div class="event-details">
                             <h3>MIAMI MUSIC WEEK</h3>
                             <p class="event-location">📍 Wynwood, Miami FL</p>
-                            <p class="event-time">21:00 | Pòt ouvè 20:00</p>
+                            <p class="event-time">21:00 | Puertas 20:00</p>
                         </div>
-                        <a href="#" class="btn btn-primary">BIT</a>
-                    </div>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </article>
 
-                    <div class="event-card">
+                    <article class="event-card">
                         <div class="event-date">
                             <span class="date-day">05</span>
-                            <span class="date-month">JNI</span>
+                            <span class="date-month">JUN</span>
                         </div>
                         <div class="event-details">
                             <h3>JAZZ HAITI FEST</h3>
-                            <p class="event-location">📍 Parc Jean-Jacques Dessalines, PAP</p>
-                            <p class="event-time">19:00 | Pòt ouvè 17:00</p>
+                            <p class="event-location">📍 Parque Jean-Jacques Dessalines, PAP</p>
+                            <p class="event-time">19:00 | Puertas 17:00</p>
                         </div>
-                        <a href="#" class="btn btn-primary">BIT</a>
-                    </div>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </article>
 
-                    <div class="event-card">
+                    <article class="event-card">
                         <div class="event-date">
                             <span class="date-day">18</span>
-                            <span class="date-month">JNI</span>
+                            <span class="date-month">JUN</span>
                         </div>
                         <div class="event-details">
                             <h3>NOYAU FESTIVAL</h3>
-                            <p class="event-location">📍 Palais des Sports, Pàris Frans</p>
-                            <p class="event-time">20:30 | Pòt ouvè 19:30</p>
+                            <p class="event-location">📍 Palais des Sports, París Francia</p>
+                            <p class="event-time">20:30 | Puertas 19:30</p>
                         </div>
-                        <a href="#" class="btn btn-primary">BIT</a>
-                    </div>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </article>
 
-                    <div class="event-card">
+                    <article class="event-card">
                         <div class="event-date">
                             <span class="date-day">25</span>
-                            <span class="date-month">JNI</span>
+                            <span class="date-month">JUN</span>
                         </div>
                         <div class="event-details">
                             <h3>AFROBEATS NIGHT</h3>
-                            <p class="event-location">📍 O2 Academy, Lonn FWA</p>
-                            <p class="event-time">22:00 | Pòt ouvè 21:00</p>
+                            <p class="event-location">📍 O2 Academy, Londres UK</p>
+                            <p class="event-time">22:00 | Puertas 21:00</p>
                         </div>
-                        <a href="#" class="btn btn-primary">BIT</a>
-                    </div>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section class="section past-shows">
+        <section class="section past-shows" aria-labelledby="past-title">
             <div class="container">
-                <h2 class="section-title">SHOW PASSES</h2>
-                <p class="section-subtitle">100+ shows nan 5 lane. Se konsa.</p>
+                <h2 id="past-title" class="section-title">SHOWS PASADOS</h2>
+                <p class="section-subtitle">100+ shows en 5 años. Así we're.</p>
                 
                 <div class="past-events-grid">
-                    <div class="past-event">
+                    <article class="past-event">
                         <span class="past-date">2025</span>
                         <h4>NEW YORK LIVE</h4>
                         <p>Brooklyn, NYC</p>
-                    </div>
-                    <div class="past-event">
+                    </article>
+                    <article class="past-event">
                         <span class="past-date">2025</span>
                         <h4>TORONTO SOUND</h4>
-                        <p>Toronto, CDN</p>
-                    </div>
-                    <div class="past-event">
+                        <p>Toronto, Canadá</p>
+                    </article>
+                    <article class="past-event">
                         <span class="past-date">2024</span>
-                        <h4>haiti Fest MIA</h4>
+                        <h4>HAITI FEST MIA</h4>
                         <p>Miami, FL</p>
-                    </div>
-                    <div class="past-event">
+                    </article>
+                    <article class="past-event">
                         <span class="past-date">2024</span>
                         <h4>PORT AU PRINCE</h4>
-                        <p>PAP, Haïti</p>
-                    </div>
-                    <div class="past-event">
+                        <p>PAP, Haiti</p>
+                    </article>
+                    <article class="past-event">
                         <span class="past-date">2024</span>
                         <h4>MONTREAL JAZZ</h4>
-                        <p>Montreal, CDN</p>
-                    </div>
-                    <div class="past-event">
+                        <p>Montreal, Canadá</p>
+                    </article>
+                    <article class="past-event">
                         <span class="past-date">2023</span>
                         <h4>BERLIN NIGHTS</h4>
-                        <p>Berlin, Almani</p>
-                    </div>
-                    <div class="past-event">
+                        <p>Berlín, Alemania</p>
+                    </article>
+                    <article class="past-event">
                         <span class="past-date">2023</span>
                         <h4>PARIS AFRO</h4>
-                        <p>Pàris, Frans</p>
-                    </div>
-                    <div class="past-event">
+                        <p>París, Francia</p>
+                    </article>
+                    <article class="past-event">
                         <span class="past-date">2023</span>
                         <h4>KINSHASA BEAT</h4>
                         <p>Kinshasa, RD Congo</p>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section class="section booking">
+        <section class="section booking" aria-labelledby="booking-title">
             <div class="container">
-                <h2 class="section-title">FOIRE YON SHOW</h2>
-                <p class="section-subtitle">W ap fè yon festival? W ap fè yon pati? W bezwen yon rapè ki fè fondasyon an chire? Voye mesaj.</p>
+                <h2 id="booking-title" class="section-title">CONTRATAR UN SHOW</h2>
+                <p class="section-subtitle">¿Tienes un festival? ¿Tienes una fiesta? ¿Necesitas un rapero que haga vibrar el场? Escríbenos.</p>
                 
                 <div class="booking-info">
-                    <div class="booking-card">
-                        <h3>TARIF</h3>
+                    <article class="booking-card">
+                        <h3>TARIFA</h3>
                         <p class="booking-price">$3,000 - $15,000</p>
-                        <p class="booking-note">Varye selon lokasyon, длительность, ekipman</p>
-                    </div>
+                        <p class="booking-note">Varía según ubicación, duración, equipo</p>
+                    </article>
                     
-                    <div class="booking-card">
-                        <h3>KI SA KI GEN NAN</h3>
+                    <article class="booking-card">
+                        <h3>QUÉ INCLUYE</h3>
                         <ul class="booking-includes">
-                            <li>45-60 minit show</li>
+                            <li>45-60 minutos de show</li>
                             <li>Soundcheck</li>
-                            <li>2 mizisyen adisyon</li>
-                            <li>Production teknik</li>
+                            <li>2 músicos adicionales</li>
+                            <li>Producción técnica</li>
                         </ul>
-                    </div>
+                    </article>
                     
-                    <div class="booking-card">
-                        <h3>KONTAKTE</h3>
+                    <article class="booking-card">
+                        <h3>CONTACTO</h3>
                         <p class="booking-contact">booking@opakmng.com</p>
-                        <p class="booking-note">Repons nan 24-48 èdtan</p>
-                    </div>
+                        <p class="booking-note">Respuesta en 24-48 horas</p>
+                    </article>
                 </div>
 
                 <div class="booking-cta">
-                    <a href="contact.html" class="btn btn-primary btn-lg">Voye Demann</a>
+                    <a href="contact.html" class="btn btn-primary btn-lg">Envia Solicitud</a>
                 </div>
             </div>
         </section>
 
-        <section class="section cta">
+        <section class="section cta" aria-labelledby="cta-title">
             <div class="container">
-                <h2>WAP PARE POU VIRE?</h2>
-                <p class="cta-subtitle">Di mwen kijan mwen ka ede ou fè aktivite ou reyisi.</p>
+                <h2 id="cta-title">¿PREPARADO PARA MOVERTE?</h2>
+                <p class="cta-subtitle">Cuéntame cómo puedo ayudarte a hacer tu evento exitoso.</p>
                 <div class="cta-buttons">
-                    <a href="contact.html" class="btn btn-primary">FOIRE YON SHOW</a>
-                    <a href="mailto:booking@opakmng.com" class="btn btn-secondary">Voye Email</a>
+                    <a href="contact.html" class="btn btn-primary">Contratar Show</a>
+                    <a href="mailto:booking@opakmng.com" class="btn btn-secondary">Envia Correo</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container footer-content">
-            <div class="footer-links">
-                <a href="index.html">Inicio</a>
-                <a href="artist.html">Biografía</a>
-                <a href="multimedia.html">Multimedia</a>
-                <a href="contact.html">Contacto</a>
-            </div>
+            <nav aria-label="Navegación del pie">
+                <div class="footer-links">
+                    <a href="index.html">Inicio</a>
+                    <a href="artist.html">Biografía</a>
+                    <a href="multimedia.html">Multimedia</a>
+                    <a href="contact.html">Contacto</a>
+                </div>
+            </nav>
             <div class="social-links">
-                <a href="#">FB</a>
-                <a href="#">IG</a>
-                <a href="#">YT</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
             </div>
             <p class="copyright">&copy; 2026 Opak MNG. Todos los derechos reservados.</p>
         </div>

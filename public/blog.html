@@ -3,77 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noticias - Opak MNG</title>
+    <meta name="description" content="Noticias de Opak MNG - Últimas noticias y actualizaciones.">
+    <title>Opak MNG - Noticias</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">OPAK MNG</a>
-        <ul class="nav-links">
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="artist.html">Biografía</a></li>
-            <li><a href="discografia.html">Discografía</a></li>
-            <li><a href="multimedia.html">Multimedia</a></li>
-            <li><a href="conciertos.html">Conciertos</a></li>
-            <li><a href="blog.html" class="active">Noticias</a></li>
-            <li><a href="contact.html">Contacto</a></li>
-        </ul>
-        <div class="nav-actions">
-            <button class="theme-toggle" aria-label="Cambiar tema">🌙</button>
-            <a href="login.html" class="btn btn-primary nav-cta">Acceso</a>
-        </div>
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
+    <a href="#main-content" class="skip-link">Ir al contenido principal</a>
 
-    <main>
+    <header class="header">
+        <nav class="navbar" role="navigation" aria-label="Navegación principal">
+            <a href="index.html" class="logo" aria-label="Opak MNG - Inicio">OPAK MNG</a>
+            
+            <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="main-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="artist.html">Biografía</a></li>
+                <li><a href="discografia.html">Discografía</a></li>
+                <li><a href="multimedia.html">Multimedia</a></li>
+                <li><a href="conciertos.html">Conciertos</a></li>
+                <li><a href="blog.html" class="active">Noticias</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
         <section class="hero">
             <div class="container">
-                <h1>Blog</h1>
-                <p>Noticias, reflexiones y novedades del mundo de la música urbana.</p>
-                <a href="contact.html" class="btn btn-primary">Suscríbete</a>
+                <h1>NOTICIAS</h1>
+                <p>Lo último de Opak MNG. Nuevas canciones, shows, colaboraciones y más.</p>
             </div>
         </section>
 
-        <section class="section">
+        <section class="section" aria-labelledby="news-title">
             <div class="container">
-                <h2 class="section-title">Artículos Recientes</h2>
-                <div class="grid grid-3">
-                    <div class="card">
-                        <h3>El camino de Opak MNG en el rap argentino</h3>
-                        <p>Desde sus inicios en la escena underground hasta convertirse en un nombre reconocido...</p>
-                        <a href="#" class="btn btn-secondary" style="margin-top: 1rem;">Leer más</a>
-                    </div>
-                    <div class="card">
-                        <h3>Cómo la cultura urbana inspira sus letras</h3>
-                        <p>Opak MNG comparte cómo las calles y la vida cotidiana moldean su estilo y mensaje...</p>
-                        <a href="#" class="btn btn-secondary" style="margin-top: 1rem;">Leer más</a>
-                    </div>
-                    <div class="card">
-                        <h3>Gira nacional 2024: un éxito rotundo</h3>
-                        <p>Más de 20 ciudades vibraron con la música de Opak MNG en su última gira...</p>
-                        <a href="#" class="btn btn-secondary" style="margin-top: 1rem;">Leer más</a>
-                    </div>
+                <h2 id="news-title" class="section-title">Últimas Noticias</h2>
+                
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div class="blog-date">
+                            <span class="date-day">28</span>
+                            <span class="date-month">ABR</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-tag">NUEVO ÁLBUM</span>
+                            <h3>AKÈ NOU ya está en todas las plataformas</h3>
+                            <p>El esperado tercer álbum de Opak MNG ya está disponible. 10 canciones que representan la voz de Haiti. Disponible en Spotify, Apple Music, YouTube y todas las plataformas.</p>
+                            <a href="multimedia.html" class="btn btn-secondary">Escuchar</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="blog-date">
+                            <span class="date-day">15</span>
+                            <span class="date-month">ABR</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-tag">VIDEO</span>
+                            <h3>Video oficial de "POTOPRENS" publicado</h3>
+                            <p>El video oficial de la canción principal del nuevo álbum ya está disponible. Un viaje visual por las calles de Puerto Príncipe.</p>
+                            <a href="multimedia.html" class="btn btn-secondary">Ver video</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="blog-date">
+                            <span class="date-day">01</span>
+                            <span class="date-month">ABR</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-tag">GIRA</span>
+                            <h3>Gira mundial 2026 confirmada</h3>
+                            <p>Opak MNG anuncia su primera gira mundial. 30+ shows en 15 países. Incluye Haiti, Estados Unidos, Francia, Reino Unido y más.</p>
+                            <a href="conciertos.html" class="btn btn-secondary">Ver fechas</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="blog-date">
+                            <span class="date-day">20</span>
+                            <span class="date-month">MAR</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-tag">COLABORACIÓN</span>
+                            <h3>Colaboración con MAESTRO confirmada</h3>
+                            <p>Nueva colaboración entre Opak MNG y el rey del rap haitiano. Lista pronto.</p>
+                            <a href="multimedia.html" class="btn btn-secondary">Ver más</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="blog-date">
+                            <span class="date-day">10</span>
+                            <span class="date-month">MAR</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-tag">SHOW</span>
+                            <h3>Sold out en Fi'eston 2025</h3>
+                            <p>El show de Opak MNG en Fi'eston quedó agotado. La energía fue increíble. Gracias Haiti.</p>
+                            <a href="conciertos.html" class="btn btn-secondary">Ver más shows</a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="blog-date">
+                            <span class="date-day">25</span>
+                            <span class="date-month">FEB</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-tag">ESTADÍSTICAS</span>
+                            <h3>2 millones de reproducciones</h3>
+                            <p>Gracias a todos los fans. Superamos las 2 millones de reproducciones en todas las plataformas.</p>
+                            <a href="multimedia.html" class="btn btn-secondary">Escuchar</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section newsletter-section" aria-labelledby="newsletter-title">
+            <div class="container">
+                <h2 id="newsletter-title" class="section-title">No-te-sies Actualizado</h2>
+                <p class="section-subtitle">Suscríbete para no perderte ninguna novedad.</p>
+                
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit" class="btn btn-primary">Suscribirse</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="section cta" aria-labelledby="cta-title">
+            <div class="container">
+                <h2 id="cta-title">Sígueme para Más</h2>
+                <p class="cta-subtitle">No te pierdas ninguna novedad.</p>
+                <div class="cta-buttons">
+                    <a href="https://instagram.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://spotify.com" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Spotify</a>
+                    <a href="https://youtube.com" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">YouTube</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container footer-content">
-            <div class="footer-links">
-                <a href="index.html">Inicio</a>
-                <a href="artist.html">Biografía</a>
-                <a href="multimedia.html">Multimedia</a>
-                <a href="contact.html">Contacto</a>
-            </div>
+            <nav aria-label="Navegación del pie">
+                <div class="footer-links">
+                    <a href="index.html">Inicio</a>
+                    <a href="artist.html">Biografía</a>
+                    <a href="multimedia.html">Multimedia</a>
+                    <a href="contact.html">Contacto</a>
+                </div>
+            </nav>
             <div class="social-links">
-                <a href="#">FB</a>
-                <a href="#">IG</a>
-                <a href="#">YT</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
             </div>
             <p class="copyright">&copy; 2026 Opak MNG. Todos los derechos reservados.</p>
         </div>
