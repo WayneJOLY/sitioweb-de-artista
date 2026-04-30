@@ -1,14 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
+    /* Backgrounds */
     --bg-main: #0A0A0A;
     --bg-surface: #141414;
+
+    /* Brand colors */
     --accent: #FF3D00;
     --accent-hover: #DD2C00;
-    --accent-2: #00E5FF;
+    --accent-2:#811e05;
+
+    /* Text */
     --text-primary: #FFFFFF;
     --text-secondary: #888888;
+
+    /* UI */
     --border-color: #2A2A2A;
+
+    /* Layout */
     --border-radius-card: 16px;
     --border-radius-pill: 50px;
     --section-padding: 100px;
@@ -16,13 +25,27 @@
 }
 
 .light-theme {
-    --bg-main: #eff2f6;
+    /* Backgrounds */
+    --bg-main: #EFF2F6;
     --bg-surface: #FFFFFF;
+
+    /* Brand colors */
     --accent: #007BFF;
-    --accent-hover: #0056b3;
+    --accent-hover: #0056B3;
+    --accent-2: #00B8D4; /* equivalente más suave del cyan */
+
+    /* Text */
     --text-primary: #121212;
     --text-secondary: #6C757D;
+
+    /* UI */
     --border-color: #E0E0E0;
+
+    /* Layout (igual para consistencia) */
+    --border-radius-card: 16px;
+    --border-radius-pill: 50px;
+    --section-padding: 100px;
+    --container-padding: 24px;
 }
 
 * {
@@ -128,10 +151,16 @@ p { font-size: 1rem; font-weight: 400; color: var(--text-secondary); }
     align-items: center;
     padding: 20px var(--container-padding);
     background-color: var(--bg-main);
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 1000;
     border-bottom: 1px solid var(--border-color);
+}
+
+body {
+    padding-top: 80px;
 }
 
 .sticky-cta {
@@ -282,7 +311,8 @@ p { font-size: 1rem; font-weight: 400; color: var(--text-secondary); }
 .hamburger span {
     width: 25px;
     height: 3px;
-    background: var(--text-primary);
+    background: var(--border-color);
+    color: var(--accent);
     border-radius: 2px;
     transition: all 0.3s ease;
 }
@@ -1108,6 +1138,7 @@ form button {
     .newsletter-form {
         flex-direction: column;
     }
+    
 }
 
 .music-player-section {
