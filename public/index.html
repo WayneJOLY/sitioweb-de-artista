@@ -160,37 +160,67 @@
 
         <section class="section concerts-preview" aria-labelledby="concerts-title">
             <div class="container">
-                <h2 id="concerts-title" class="section-title">Próximos Conciertos</h2>
-                 <div class="concert-list">
--                    <article class="concert-item">
--                        <div class="concert-date">
--                            <span class="date-day">15</span>
--                            <span class="date-month">MAY</span>
--                        </div>
--                        <div class="concert-info">
--                            <h4>Fête de la Musique</h4>
--                            <p>Puerto Príncipe, Haiti</p>
--                        </div>
--                        <a href="#" class="btn btn-primary">Comprar</a>
--                    </article>
--                    <article class="concert-item">
--                        <div class="concert-date">
--                            <span class="date-day">22</span>
--                            <span class="date-month">MAY</span>
--                        </div>
--                        <div class="concert-info">
--                            <h4>Karibbean Fest</h4>
--                            <p>Miami, EE.UU.</p>
--                        </div>
--                        <a href="#" class="btn btn-primary">Comprar</a>
--                    </article>
--                </div>
                 <div class="section-footer">
                     <a href="conciertos.html" class="btn btn-secondary">Ver todos los conciertos</a>
                 </div>
             </div>
         </section>
+        <section class="section" aria-labelledby="concerts-title">
+            <div class="container">
+                <section class="carousel" aria-roledescription="carousel" aria-label="Carrusel de conciertos" tabindex="0">
+                <h2 id="concerts-title" class="section-title">Próximos Conciertos</h2>
+                <!-- Track de scroll con clase concert-list para snapping condicional -->
+                <div class="carousel__track concert-list" id="concert-list" aria-live="polite" aria-atomic="true">
+                  <!-- Slides: articles dentro de .concert-list -->
+                  <article class="carousel__slide">
+                    <img src="https://picsum.photos/800/400?random=1" alt="Concierto en Buenos Aires" loading="lazy">
+                    <div class="slide__content">
+                      <h3>Buenos Aires Festival</h3>
+                      <p>15 de Mayo, 2026</p>
+                    </div>
+                  </article>
+                  <article class="carousel__slide">
+                    <img src="https://picsum.photos/800/400?random=2" alt="Concierto en Córdoba" loading="lazy">
+                    <div class="slide__content">
+                      <h3>Córdoba Music Week</h3>
+                      <p>22 de Mayo, 2026</p>
+                    </div>
+                  </article>
+                  <article class="carousel__slide">
+                    <img src="https://picsum.photos/800/400?random=3" alt="Concierto en Rosario" loading="lazy">
+                    <div class="slide__content">
+                      <h3>Rosario Live</h3>
+                      <p>29 de Mayo, 2026</p>
+                    </div>
+                  </article>
+                  <article class="carousel__slide">
+                    <img src="https://picsum.photos/800/400?random=4" alt="Concierto en Mendoza" loading="lazy">
+                    <div class="slide__content">
+                      <h3>Mendoza Rock Fest</h3>
+                      <p>5 de Junio, 2026</p>
+                    </div>
+                  </article>
+                </div>
 
+                <!-- Controles prev/next accesibles -->
+                <div class="carousel__controls">
+                  <button class="carousel__btn prev" aria-label="Diapositiva anterior" aria-controls="concert-list">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                  </button>
+                  <button class="carousel__btn next" aria-label="Siguiente diapositiva" aria-controls="concert-list">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Indicadores (dots) posicionados absolutamente -->
+                <div class="carousel__dots" aria-label="Indicadores de carrusel" aria-controls="concert-list"></div>
+                </section>
+            </div>
+        </section>
         <section class="section collaborations" aria-labelledby="collab-title">
             <div class="container">
                 <h2 id="collab-title" class="section-title">Colaboraciones</h2>
@@ -240,6 +270,7 @@
         <a href="contact.html" class="float-btn float-btn-primary" aria-label="Contratar show">🎤</a>
     </div>
 
+    <script src="assets/js/carrusel.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 </html>

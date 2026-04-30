@@ -22,6 +22,22 @@
     --border-radius-pill: 50px;
     --section-padding: 100px;
     --container-padding: 24px;
+
+    /* Carousel */
+     --carousel-height: 400px;  /* ← Altura fija del carrusel */
+    --slide-gap: 0;
+    --slide-snap-padding: 0;
+    --slide-min-width: clamp(280px, 85%, 500px);
+    --slide-snap-padding: 1rem;
+    
+    
+    --dot-size: 10px;
+    --dot-active-scale: 1.4;
+    --transition-speed: 0.4s;
+    --transition-timing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --btn-size: 44px;
+    --btn-bg: rgba(0, 0, 0, 0.5);
+    --btn-hover-bg: rgba(0, 0, 0, 0.75);
 }
 
 .light-theme {
@@ -381,6 +397,235 @@ body {
     transform: translateY(-5px);
 }
 
+
+/* ============================================
+   CARRUSEL - CONTENEDOR PRINCIPAL
+   ============================================ */
+.carousel {
+  position: relative;
+  width: 100%;
+}
+
+.carousel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ============================================
+    TRACK DE SCROLL (Scroll Snap)
+    ============================================ */
+.carousel__track {
+  display: flex;
+  gap: var(--slide-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* Scroll suave en iOS */
+  padding: 1rem var(--slide-snap-padding);
+  scrollbar-width: none; /* Firefox */
+  scroll-padding: 0 var(--slide-snap-padding); /* Alineación consistente en viewport */
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* ============================================
+    SLIDES (Articles dentro de .concert-list)
+    ============================================ */
+.carousel__slide {
+  flex: 0 0 var(--slide-min-width);
+  scroll-snap-align: start;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: #222;
+  min-height: var(--carousel-height);
+  transition: transform var(--transition-speed) var(--transition-timing),
+              opacity var(--transition-speed) var(--transition-timing);
+  transform: scale(0.95);
+  opacity: 0.6;
+  will-change: transform, opacity;
+}
+
+/* Estado activo - slide centrado */
+.carousel__slide.active {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.carousel__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Contenido superpuesto en el slide */
+.slide__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: #fff;
+}
+
+.slide__content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.slide__content p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* ============================================
+   SNAPPING CENTRADO EN MÓVILES (< 800px)
+   Se aplica a los articles dentro de .concert-list
+   ============================================ */
+@media (max-width: 800px) {
+  .concert-list .carousel__slide {
+    scroll-snap-align: center;
+  }
+}
+
+/* ============================================
+   TRACK - UN SOLO SLIDE VISIBLE
+   ============================================ */
+.carousel__track {
+  display: flex;
+  gap: 0;  /* ← Sin espacios entre slides */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;  /* ← AGREGAR: ocupa todo el contenedor */
+  height: var(--carousel-height);  /* ← AGREGAR: altura fija */
+  padding: 0;  /* ← Sin padding */
+  scrollbar-width: none;
+}
+
+/* ============================================
+   SLIDES - 100% ANCHO FIJO
+   ============================================ */
+.carousel__slide {
+  flex: 0 0 100%;  /* ← CAMBIAR: exactamente 100% del track */
+  scroll-snap-align: center;  /* ← CAMBIAR: siempre centrado perfecto */
+  min-height: var(--carousel-height);
+  /* Resto igual... */
+}
+
+/* ELIMINAR todas las media queries responsive de --slide-min-width */
+/* Solo mantén: */
+@media (max-width: 800px) {
+  .carousel__slide {
+    scroll-snap-align: center;
+  }
+}
+
+/* ============================================
+   BOTONES PREV / NEXT
+   ============================================ */
+.carousel__controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+  pointer-events: none; /* Los botones son interactivos, el contenedor no */
+  z-index: 2;
+}
+
+.carousel__btn {
+  pointer-events: auto;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  border-radius: 50%;
+  border: none;
+  background: var(--btn-bg);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-speed), transform var(--transition-speed);
+}
+
+.carousel__btn:hover {
+  background: var(--btn-hover-bg);
+  transform: scale(1.1);
+}
+
+.carousel__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.carousel__btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+
+/* ============================================
+   INDICADORES (DOTS)
+   ============================================ */
+.carousel__dots {
+  position: absolute;
+  bottom: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.carousel__dot {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: transform var(--transition-speed), background var(--transition-speed);
+  padding: 0;
+}
+
+.carousel__dot--active {
+  background: var(--accent);
+  transform: scale(var(--dot-active-scale));
+}
+
+.carousel__dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   RESPONSIVE - TABLET Y ESCRITORIO
+   ============================================ */
+@media (min-width: 768px) {
+  :root {
+    --slide-min-width: 60%;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --slide-min-width: 45%;
+  }
+}
+/* ============================================
+   RESPONSIVE - TABLET Y ESCRITORIO - FIN
+   ============================================ */
 .input-group {
     display: flex;
     gap: 10px;
