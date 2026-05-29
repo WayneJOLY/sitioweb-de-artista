@@ -894,9 +894,11 @@ form button {
 }
 
 .about-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
 }
 
 .stat-item {

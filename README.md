@@ -7,7 +7,7 @@ Sitio web institucional de Opak MNG.
 ```
 opak-mng-site/
 ├── public/
-│   ├── index.html      # Inicio
+│   ├── index.html     # Inicio
 │   ├── about.html     # Acerca de
 │   ├── artist.html    # Artista Principal
 │   ├── services.html  # Servicios
