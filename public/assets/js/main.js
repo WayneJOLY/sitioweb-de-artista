@@ -3,6 +3,7 @@ const App = {
         this.initTheme();
         this.initNavigation();
         this.initMobileMenu();
+        this.initDropdown();
         this.initForms();
     },
 
@@ -105,6 +106,39 @@ const App = {
     validateEmail: function(email) {
         const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return re.test(email);
+    },
+
+    initDropdown: function() {
+        const dropdowns = document.querySelectorAll('.nav-item.dropdown');
+
+        dropdowns.forEach(function(dropdown) {
+            const toggle = dropdown.querySelector('a');
+            const submenu = dropdown.querySelector('.submenu');
+            if (!toggle || !submenu) return;
+
+            toggle.addEventListener('click', function(e) {
+                if (window.innerWidth < 993) {
+                    e.preventDefault();
+                    const isOpen = submenu.classList.toggle('open');
+                    this.setAttribute('aria-expanded', isOpen);
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth < 993 && !dropdown.contains(e.target)) {
+                    submenu.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && submenu.classList.contains('open')) {
+                    submenu.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                    toggle.focus();
+                }
+            });
+        });
     }
 };
 
