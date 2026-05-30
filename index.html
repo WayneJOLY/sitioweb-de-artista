@@ -79,39 +79,62 @@
         <section class="section music-preview" aria-labelledby="songs-title">
             <div class="container">
                 <h2 id="songs-title" class="section-title">Canciones Populares</h2>
-                <div class="track-list" role="list">
-                    <article class="track-item" role="listitem">
-                        <span class="track-number">01</span>
-                        <div class="track-info">
-                            <h4>POToprens</h4>
-                            <p>Álbum: Akè Nou | 3:45</p>
+                <div class="carousel track-list-carousel" tabindex="0" aria-label="Canciones populares">
+                    <div class="carousel__track" id="track-list-popular">
+                        <div class="carousel__slide">
+                            <article class="track-item" role="listitem">
+                                <span class="track-number">01</span>
+                                <div class="track-info">
+                                    <h4>POToprens</h4>
+                                    <p>Álbum: Akè Nou | 3:45</p>
+                                </div>
+                                <a href="#" class="btn-play" aria-label="Reproducir POToprens" role="button">▶</a>
+                            </article>
                         </div>
-                        <a href="#" class="btn-play" aria-label="Reproducir POToprens" role="button">▶</a>
-                    </article>
-                    <article class="track-item" role="listitem">
-                        <span class="track-number">02</span>
-                        <div class="track-info">
-                            <h4>Tanpri</h4>
-                            <p>Álbum: Akè Nou | 4:12</p>
+                        <div class="carousel__slide">
+                            <article class="track-item" role="listitem">
+                                <span class="track-number">02</span>
+                                <div class="track-info">
+                                    <h4>Tanpri</h4>
+                                    <p>Álbum: Akè Nou | 4:12</p>
+                                </div>
+                                <a href="#" class="btn-play" aria-label="Reproducir Tanpri" role="button">▶</a>
+                            </article>
                         </div>
-                        <a href="#" class="btn-play" aria-label="Reproducir Tanpri" role="button">▶</a>
-                    </article>
-                    <article class="track-item" role="listitem">
-                        <span class="track-number">03</span>
-                        <div class="track-info">
-                            <h4>Fè Wap</h4>
-                            <p>Álbum: Akè Nou | 3:30</p>
+                        <div class="carousel__slide">
+                            <article class="track-item" role="listitem">
+                                <span class="track-number">03</span>
+                                <div class="track-info">
+                                    <h4>Fè Wap</h4>
+                                    <p>Álbum: Akè Nou | 3:30</p>
+                                </div>
+                                <a href="#" class="btn-play" aria-label="Reproducir Fè Wap" role="button">▶</a>
+                            </article>
                         </div>
-                        <a href="#" class="btn-play" aria-label="Reproducir Fè Wap" role="button">▶</a>
-                    </article>
-                    <article class="track-item" role="listitem">
-                        <span class="track-number">04</span>
-                        <div class="track-info">
-                            <h4>M pa janm</h4>
-                            <p>Álbum: Akè Nou | 4:05</p>
+                        <div class="carousel__slide">
+                            <article class="track-item" role="listitem">
+                                <span class="track-number">04</span>
+                                <div class="track-info">
+                                    <h4>M pa janm</h4>
+                                    <p>Álbum: Akè Nou | 4:05</p>
+                                </div>
+                                <a href="#" class="btn-play" aria-label="Reproducir M pa janm" role="button">▶</a>
+                            </article>
                         </div>
-                        <a href="#" class="btn-play" aria-label="Reproducir M pa janm" role="button">▶</a>
-                    </article>
+                    </div>
+                    <div class="carousel__controls">
+                        <button class="carousel__btn prev" aria-label="Anterior" aria-controls="track-list-popular">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        <button class="carousel__btn next" aria-label="Siguiente" aria-controls="track-list-popular">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="carousel__dots" aria-label="Indicadores de canciones" aria-controls="track-list-popular"></div>
                 </div>
             </div>
         </section>

@@ -89,81 +89,79 @@
                 <h2 id="influences-title" class="section-title">Mis Influencias</h2>
                 <p class="section-subtitle">La música es herencia. Esto es lo que escuché creciendo.</p>
                 
-                <div class="carousel-combined" aria-label="Carrusel de influencias musicales">
-                    <!-- Radio inputs para controlar los slides -->
-                    <input type="radio" name="influences-radio" id="inf-slide1" class="carousel-radio-input" checked>
-                    <input type="radio" name="influences-radio" id="inf-slide2" class="carousel-radio-input">
-                    <input type="radio" name="influences-radio" id="inf-slide3" class="carousel-radio-input">
-                    <input type="radio" name="influences-radio" id="inf-slide4" class="carousel-radio-input">
-                    <input type="radio" name="influences-radio" id="inf-slide5" class="carousel-radio-input">
-                    <input type="radio" name="influences-radio" id="inf-slide6" class="carousel-radio-input">
-                    
-                    <!-- Track de slides -->
-                    <div class="carousel-track">
+                <div class="carousel" tabindex="0" aria-label="Carrusel de influencias musicales">
+                    <div class="carousel__track" id="influences-track" aria-live="polite" aria-atomic="true">
                         <!-- Slide 1 -->
-                        <div class="carousel-slide slide1">
+                        <article class="carousel__slide">
                             <img src="https://picsum.photos/600/400?random=30" alt="Wyclef Jean" loading="lazy">
-                            <div class="slide-content">
+                            <div class="slide__content">
                                 <h3>WYCLE JEAN</h3>
                                 <p>El rey. Él me enseñó que el rap puede tener voz. Fue quien me mostró que las palabras pueden significar.</p>
                             </div>
-                        </div>
+                        </article>
                         
                         <!-- Slide 2 -->
-                        <div class="carousel-slide slide2">
+                        <article class="carousel__slide">
                             <img src="https://picsum.photos/600/400?random=31" alt="Maestro" loading="lazy">
-                            <div class="slide-content">
+                            <div class="slide__content">
                                 <h3>MAESTRO</h3>
                                 <p>Rap Haitiano. Crecí escuchándolo. Su estilo, su lengua, su forma de enviar el mensaje.</p>
                             </div>
-                        </div>
+                        </article>
                         
                         <!-- Slide 3 -->
-                        <div class="carousel-slide slide3">
+                        <article class="carousel__slide">
                             <img src="https://picsum.photos/600/400?random=32" alt="2 Shot" loading="lazy">
-                            <div class="slide-content">
+                            <div class="slide__content">
                                 <h3>2 SHOT</h3>
                                 <p>Un hermano. Una colaboración. Crecimos juntos.</p>
                             </div>
-                        </div>
+                        </article>
                         
                         <!-- Slide 4 -->
-                        <div class="carousel-slide slide4">
+                        <article class="carousel__slide">
                             <img src="https://picsum.photos/600/400?random=33" alt="Nas" loading="lazy">
-                            <div class="slide-content">
+                            <div class="slide__content">
                                 <h3>NAS</h3>
                                 <p>Una leyenda. Me enseñó que el rap puede trascender el tiempo.</p>
                             </div>
-                        </div>
+                        </article>
                         
                         <!-- Slide 5 -->
-                        <div class="carousel-slide slide5">
+                        <article class="carousel__slide">
                             <img src="https://picsum.photos/600/400?random=34" alt="2Pac" loading="lazy">
-                            <div class="slide-content">
+                            <div class="slide__content">
                                 <h3>2PAC</h3>
                                 <p>Una lección. Una forma de ver la vida. Sus palabras siguen vivas.</p>
                             </div>
-                        </div>
+                        </article>
                         
                         <!-- Slide 6 -->
-                        <div class="carousel-slide slide6">
+                        <article class="carousel__slide">
                             <img src="https://picsum.photos/600/400?random=35" alt="Bob Marley" loading="lazy">
-                            <div class="slide-content">
+                            <div class="slide__content">
                                 <h3>BOB MARLEY</h3>
                                 <p>La fe en ritmo. La música puede cambiar el mundo. Él me hizo creer.</p>
                             </div>
-                        </div>
+                        </article>
                     </div>
-                    
-                    <!-- Dots para navegación -->
-                    <div class="carousel-dots">
-                        <label for="inf-slide1" class="carousel-dot dot1" aria-label="Ir a slide 1"></label>
-                        <label for="inf-slide2" class="carousel-dot dot2" aria-label="Ir a slide 2"></label>
-                        <label for="inf-slide3" class="carousel-dot dot3" aria-label="Ir a slide 3"></label>
-                        <label for="inf-slide4" class="carousel-dot dot4" aria-label="Ir a slide 4"></label>
-                        <label for="inf-slide5" class="carousel-dot dot5" aria-label="Ir a slide 5"></label>
-                        <label for="inf-slide6" class="carousel-dot dot6" aria-label="Ir a slide 6"></label>
+
+                    <!-- Controles prev/next -->
+                    <div class="carousel__controls">
+                        <button class="carousel__btn prev" aria-label="Diapositiva anterior" aria-controls="influences-track">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        <button class="carousel__btn next" aria-label="Siguiente diapositiva" aria-controls="influences-track">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
                     </div>
+
+                    <!-- Indicadores (dots) -->
+                    <div class="carousel__dots" aria-label="Indicadores de carrusel" aria-controls="influences-track"></div>
                 </div>
             </div>
         </section>
@@ -319,5 +317,6 @@
     </footer>
 
     <script src="public/assets/js/main.js"></script>
+    <script src="public/assets/js/carrusel.js"></script>
 </body>
 </html>

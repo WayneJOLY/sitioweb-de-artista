@@ -132,47 +132,74 @@
                 <h2 id="past-title" class="section-title">SHOWS PASADOS</h2>
                 <p class="section-subtitle">100+ shows en 5 años. Así we're.</p>
                 
-                <div class="past-events-grid">
-                    <article class="past-event">
-                        <span class="past-date">2025</span>
-                        <h4>NEW YORK LIVE</h4>
-                        <p>Brooklyn, NYC</p>
-                    </article>
-                    <article class="past-event">
-                        <span class="past-date">2025</span>
-                        <h4>TORONTO SOUND</h4>
-                        <p>Toronto, Canadá</p>
-                    </article>
-                    <article class="past-event">
-                        <span class="past-date">2024</span>
-                        <h4>HAITI FEST MIA</h4>
-                        <p>Miami, FL</p>
-                    </article>
-                    <article class="past-event">
-                        <span class="past-date">2024</span>
-                        <h4>PORT AU PRINCE</h4>
-                        <p>PAP, Haiti</p>
-                    </article>
-                    <article class="past-event">
-                        <span class="past-date">2024</span>
-                        <h4>MONTREAL JAZZ</h4>
-                        <p>Montreal, Canadá</p>
-                    </article>
-                    <article class="past-event">
-                        <span class="past-date">2023</span>
-                        <h4>BERLIN NIGHTS</h4>
-                        <p>Berlín, Alemania</p>
-                    </article>
-                    <article class="past-event">
-                        <span class="past-date">2023</span>
-                        <h4>PARIS AFRO</h4>
-                        <p>París, Francia</p>
-                    </article>
-                    <article class="past-event">
-                        <span class="past-date">2023</span>
-                        <h4>KINSHASA BEAT</h4>
-                        <p>Kinshasa, RD Congo</p>
-                    </article>
+                <div class="carousel past-shows-carousel" tabindex="0" aria-label="Carrusel de shows pasados">
+                    <div class="carousel__track" id="past-shows-list">
+                        <div class="carousel__slide">
+                            <article class="past-event">
+                                <span class="past-date">2025</span>
+                                <h4>NEW YORK LIVE</h4>
+                                <p>Brooklyn, NYC</p>
+                            </article>
+                        </div>
+                        <div class="carousel__slide">
+                            <article class="past-event">
+                                <span class="past-date">2025</span>
+                                <h4>TORONTO SOUND</h4>
+                                <p>Toronto, Canadá</p>
+                            </article>
+                        </div>
+                        <div class="carousel__slide">
+                            <article class="past-event">
+                                <span class="past-date">2024</span>
+                                <h4>HAITI FEST MIA</h4>
+                                <p>Miami, FL</p>
+                            </article>
+                        </div>
+                        <div class="carousel__slide">
+                            <article class="past-event">
+                                <span class="past-date">2024</span>
+                                <h4>PORT AU PRINCE</h4>
+                                <p>PAP, Haiti</p>
+                            </article>
+                        </div>
+                        <div class="carousel__slide">
+                            <article class="past-event">
+                                <span class="past-date">2024</span>
+                                <h4>MONTREAL JAZZ</h4>
+                                <p>Montreal, Canadá</p>
+                            </article>
+                        </div>
+                        <div class="carousel__slide">
+                            <article class="past-event">
+                                <span class="past-date">2023</span>
+                                <h4>BERLIN NIGHTS</h4>
+                                <p>Berlín, Alemania</p>
+                            </article>
+                        </div>
+                        <div class="carousel__slide">
+                            <article class="past-event">
+                                <span class="past-date">2023</span>
+                                <h4>PARIS AFRO</h4>
+                                <p>París, Francia</p>
+                            </article>
+                        </div>
+                        <div class="carousel__slide">
+                            <article class="past-event">
+                                <span class="past-date">2023</span>
+                                <h4>KINSHASA BEAT</h4>
+                                <p>Kinshasa, RD Congo</p>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="carousel__controls">
+                        <button class="carousel__btn prev" aria-label="Anterior" aria-controls="past-shows-list">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <button class="carousel__btn next" aria-label="Siguiente" aria-controls="past-shows-list">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                    <div class="carousel__dots" aria-label="Indicadores de shows" aria-controls="past-shows-list"></div>
                 </div>
             </div>
         </section>
@@ -244,5 +271,6 @@
     </footer>
 
     <script src="public/assets/js/main.js"></script>
+    <script src="public/assets/js/carrusel.js"></script>
 </body>
 </html>

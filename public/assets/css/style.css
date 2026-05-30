@@ -400,6 +400,163 @@ body {
     }
 }
 
+/* ============================================
+   INFLUENCES CAROUSEL OVERRIDES
+   ============================================ */
+.influences-section .carousel {
+    padding-bottom: 2rem;
+}
+
+.influences-section .carousel__slide {
+    min-height: 420px;
+    transform: scale(1);
+    opacity: 1;
+}
+
+.influences-section .slide__content {
+    background: linear-gradient(transparent 20%, rgba(0,0,0,0.9) 80%);
+    padding: 2rem 1.5rem 1.5rem;
+}
+
+.influences-section .slide__content h3 {
+    font-size: 1.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.influences-section .slide__content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 90%;
+}
+
+.influences-section .carousel__dots {
+    bottom: 0;
+}
+
+.influences-section .carousel__btn {
+    background: var(--accent);
+    opacity: 0.9;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.influences-section .carousel__btn:hover {
+    opacity: 1;
+    background: var(--accent);
+    transform: scale(1.15);
+}
+
+@media (max-width: 768px) {
+    .influences-section .carousel__slide {
+        min-height: 360px;
+    }
+
+    .influences-section .slide__content h3 {
+        font-size: 1.35rem;
+    }
+
+    .influences-section .slide__content p {
+        font-size: 0.85rem;
+        max-width: 100%;
+    }
+}
+
+/* ============================================
+   TRACK-LIST CAROUSEL (Scroll Snap Horizontal)
+   ============================================ */
+.track-list-carousel {
+    position: relative;
+    padding-bottom: 2.5rem;
+}
+
+.track-list-carousel .carousel__track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 8px;
+    scrollbar-width: none;
+    height: auto;
+}
+
+.track-list-carousel .carousel__track::-webkit-scrollbar {
+    display: none;
+}
+
+.track-list-carousel .carousel__slide {
+    flex: 0 0 clamp(270px, 70%, 380px);
+    scroll-snap-align: start;
+    min-height: auto;
+    border-radius: 0;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+    background: none;
+    transition: transform 0.3s ease;
+}
+
+.track-list-carousel .carousel__slide .track-item {
+    margin: 0;
+}
+
+.track-list-carousel .carousel__slide.active .track-item {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.track-list-carousel .carousel__controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.track-list-carousel .carousel__btn {
+    pointer-events: auto;
+    position: relative;
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.track-list-carousel:hover .carousel__btn {
+    opacity: 0.9;
+}
+
+.track-list-carousel .carousel__btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.track-list-carousel .carousel__btn:focus-visible {
+    opacity: 1;
+}
+
+.track-list-carousel .carousel__dots {
+    bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .track-list-carousel .carousel__slide {
+        flex: 0 0 80%;
+    }
+
+    .track-list-carousel .carousel__btn {
+        opacity: 0.9;
+    }
+}
+
 /* Light theme submenu shadow */
 .light-theme .submenu {
     box-shadow: 0 8px 32px rgba(0,0,0,0.1);
@@ -1310,6 +1467,105 @@ form button {
 
 .past-shows {
     background: var(--bg-surface);
+}
+
+.past-shows-carousel {
+    position: relative;
+    padding-bottom: 2.5rem;
+}
+
+.past-shows-carousel .carousel__track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 8px;
+    scrollbar-width: none;
+    height: auto;
+}
+
+.past-shows-carousel .carousel__track::-webkit-scrollbar {
+    display: none;
+}
+
+.past-shows-carousel .carousel__slide {
+    flex: 0 0 clamp(220px, 50%, 280px);
+    scroll-snap-align: start;
+    min-height: auto;
+    border-radius: 0;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+    background: none;
+    transition: transform 0.3s ease;
+}
+
+.past-shows-carousel .carousel__slide .past-event {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 180px;
+}
+
+.past-shows-carousel .carousel__slide.active .past-event {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.past-shows-carousel .carousel__controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.past-shows-carousel .carousel__btn {
+    pointer-events: auto;
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.past-shows-carousel:hover .carousel__btn {
+    opacity: 0.9;
+}
+
+.past-shows-carousel .carousel__btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.past-shows-carousel .carousel__btn:focus-visible {
+    opacity: 1;
+}
+
+.past-shows-carousel .carousel__dots {
+    bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .past-shows-carousel .carousel__slide {
+        flex: 0 0 65%;
+    }
+
+    .past-shows-carousel .carousel__btn {
+        opacity: 0.9;
+    }
 }
 
 .past-events-grid {

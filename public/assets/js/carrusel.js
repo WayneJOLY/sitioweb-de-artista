@@ -11,159 +11,146 @@
 (function () {
   'use strict';
 
-  // ========== REFERENCIAS AL DOM ==========
-  const track = document.getElementById('concert-list');
-  if (!track) {
-    console.error('[Carrusel] No se encontró el track (#concert-list)');
-    return;
-  }
-
-  const carousel = track.closest('.carousel');
-  if (!carousel) {
-    console.error('[Carrusel] No se encontró el contenedor (.carousel)');
-    return;
-  }
-
-  const slides = Array.from(track.querySelectorAll('.carousel__slide'));
-  const prevBtn = carousel.querySelector('.carousel__btn.prev');
-  const nextBtn = carousel.querySelector('.carousel__btn.next');
-  const dotsContainer = carousel.querySelector('.carousel__dots');
-
-  if (slides.length === 0) {
-    console.error('[Carrusel] No se encontraron slides');
-    return;
-  }
-
-  // ========== ESTADO ==========
-  let currentIndex = 0;
-  let isProgrammaticScroll = false; // Evita bucles en scroll programado
-  let rafId = null; // Para cancelar rAF pendientes
-
-  // ========== INICIALIZACIÓN DE DOTS ==========
-  function createDots() {
-    dotsContainer.innerHTML = '';
-    slides.forEach((_, index) => {
-      const dot = document.createElement('button');
-      dot.className = 'carousel__dot';
-      dot.setAttribute('aria-label', `Ir a diapositiva ${index + 1}`);
-      dot.dataset.index = index;
-      dotsContainer.appendChild(dot);
-    });
-    // El primer dot debe marcarse activo
-    const firstDot = dotsContainer.querySelector('.carousel__dot');
-    if (firstDot) firstDot.classList.add('carousel__dot--active');
-  }
-
-  // ========== ACTUALIZACIÓN DE UI ==========
   /**
-   * Actualiza dots e indicadores basado en el índice activo real.
-   * @param {number} activeIndex - Índice del slide activo
+   * Inicializa un carrusel horizontal con Scroll Snap.
+   * Totalmente independiente: cada llamada crea su propio closure con estado aislado.
+   * @param {string} trackId - ID del elemento .carousel__track
    */
-  function updateUI(activeIndex) {
-    // 1. Actualizar dots
-    const dots = dotsContainer.querySelectorAll('.carousel__dot');
-    dots.forEach((dot, i) => {
-      const isActive = i === activeIndex;
-      dot.classList.toggle('carousel__dot--active', isActive);
-      dot.setAttribute('aria-current', isActive ? 'true' : 'false');
-    });
-
-    // 2. Actualizar clases active en slides (UX visual)
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('active', i === activeIndex);
-    });
-  }
-
-  /**
-   * Detecta el slide activo basado en posición real en el viewport.
-   * Usa el centro del track como referencia (consistente con scroll-snap-align).
-   * @returns {number} Índice del slide más cercano al centro
-   */
-  function getActiveSlideIndex() {
-    const trackRect = track.getBoundingClientRect();
-    const trackCenter = trackRect.left + trackRect.width / 2;
-
-    let closestIndex = 0;
-    let minDistance = Infinity;
-
-    slides.forEach((slide, index) => {
-      const slideRect = slide.getBoundingClientRect();
-      const slideCenter = slideRect.left + slideRect.width / 2;
-      const distance = Math.abs(slideCenter - trackCenter);
-
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestIndex = index;
-      }
-    });
-
-    return closestIndex;
-  }
-
-  /**
-   * Sincroniza el estado del carrusel con el scroll actual.
-   * Optimizado con requestAnimationFrame para evitar cálculos excesivos.
-   */
-  function syncOnScroll() {
-    if (isProgrammaticScroll) return;
-
-    // Cancelar frame anterior si existe
-    if (rafId) {
-      cancelAnimationFrame(rafId);
+  function initCarousel(trackId) {
+    // ========== REFERENCIAS AL DOM ==========
+    const track = document.getElementById(trackId);
+    if (!track) {
+      console.warn('[Carrusel] No se encontró el track (#' + trackId + ')');
+      return;
     }
 
-    rafId = requestAnimationFrame(() => {
-      const newIndex = getActiveSlideIndex();
-      if (newIndex !== currentIndex) {
-        currentIndex = newIndex;
-        updateUI(currentIndex);
+    const carousel = track.closest('.carousel');
+    if (!carousel) {
+      console.warn('[Carrusel] No se encontró el contenedor (.carousel) para #' + trackId);
+      return;
+    }
+
+    const slides = Array.from(track.querySelectorAll('.carousel__slide'));
+    const prevBtn = carousel.querySelector('.carousel__btn.prev');
+    const nextBtn = carousel.querySelector('.carousel__btn.next');
+    const dotsContainer = carousel.querySelector('.carousel__dots');
+
+    if (slides.length === 0) {
+      console.warn('[Carrusel] No se encontraron slides en #' + trackId);
+      return;
+    }
+
+    // ========== ESTADO (aislado por instancia) ==========
+    let currentIndex = 0;
+    let isProgrammaticScroll = false;
+    let rafId = null;
+    let touchStartX = 0;
+
+    // ========== INICIALIZACIÓN DE DOTS ==========
+    function createDots() {
+      if (!dotsContainer) return;
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = 'carousel__dot';
+        dot.setAttribute('aria-label', `Ir a diapositiva ${index + 1}`);
+        dot.dataset.index = index;
+        dotsContainer.appendChild(dot);
+      });
+      const firstDot = dotsContainer.querySelector('.carousel__dot');
+      if (firstDot) firstDot.classList.add('carousel__dot--active');
+    }
+
+    // ========== ACTUALIZACIÓN DE UI ==========
+    function updateUI(activeIndex) {
+      if (dotsContainer) {
+        const dots = dotsContainer.querySelectorAll('.carousel__dot');
+        dots.forEach((dot, i) => {
+          const isActive = i === activeIndex;
+          dot.classList.toggle('carousel__dot--active', isActive);
+          dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+        });
       }
-      rafId = null;
-    });
-  }
 
-  // ========== NAVEGACIÓN ==========
-  /**
-   * Desplaza el track hasta el slide indicado usando scrollIntoView.
-   * Compatible con scroll-snap y evita valores mágicos de scrollLeft.
-   * @param {number} index - Índice del slide objetivo
-   */
-  function scrollToSlide(index) {
-    if (index < 0 || index >= slides.length) return;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === activeIndex);
+      });
+    }
 
-    isProgrammaticScroll = true;
-    currentIndex = index;
+    /**
+     * Detecta el slide activo según su centro relativo al centro del track.
+     */
+    function getActiveSlideIndex() {
+      const trackRect = track.getBoundingClientRect();
+      const trackCenter = trackRect.left + trackRect.width / 2;
 
-    // scrollIntoView es más robusto y compatible con scroll-snap
-    slides[index].scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-      inline: 'center' // Centrado para consistencia visual
-    });
+      let closestIndex = 0;
+      let minDistance = Infinity;
 
-    updateUI(index);
+      slides.forEach((slide, index) => {
+        const slideRect = slide.getBoundingClientRect();
+        const slideCenter = slideRect.left + slideRect.width / 2;
+        const distance = Math.abs(slideCenter - trackCenter);
 
-    // Reactivar detección de scroll después de la animación
-    setTimeout(() => {
-      isProgrammaticScroll = false;
-    }, 600); // Ligeramente superior al tiempo de animación
-  }
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestIndex = index;
+        }
+      });
 
-  function goToPrev() {
-    scrollToSlide(Math.max(0, currentIndex - 1));
-  }
+      return closestIndex;
+    }
 
-  function goToNext() {
-    scrollToSlide(Math.min(slides.length - 1, currentIndex + 1));
-  }
+    /**
+     * Sincroniza estado con el scroll actual (throttled con rAF).
+     */
+    function syncOnScroll() {
+      if (isProgrammaticScroll) return;
+      if (rafId) cancelAnimationFrame(rafId);
 
-  // ========== LAZY LOADING ==========
-  function setupLazyLoading() {
-    // El atributo loading="lazy" nativo ya está presente
-    // Solo hacer fallback para navegadores sin soporte
-    if ('loading' in HTMLImageElement.prototype) return;
+      rafId = requestAnimationFrame(() => {
+        const newIndex = getActiveSlideIndex();
+        if (newIndex !== currentIndex) {
+          currentIndex = newIndex;
+          updateUI(currentIndex);
+        }
+        rafId = null;
+      });
+    }
 
-    if ('IntersectionObserver' in window) {
+    // ========== NAVEGACIÓN ==========
+    function scrollToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+
+      isProgrammaticScroll = true;
+      currentIndex = index;
+
+      slides[index].scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center'
+      });
+
+      updateUI(index);
+
+      setTimeout(() => {
+        isProgrammaticScroll = false;
+      }, 600);
+    }
+
+    function goToPrev() {
+      scrollToSlide(Math.max(0, currentIndex - 1));
+    }
+
+    function goToNext() {
+      scrollToSlide(Math.min(slides.length - 1, currentIndex + 1));
+    }
+
+    // ========== LAZY LOADING FALLBACK ==========
+    function setupLazyLoading() {
+      if ('loading' in HTMLImageElement.prototype) return;
+      if (!('IntersectionObserver' in window)) return;
+
       const imageObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -181,72 +168,69 @@
         imageObserver.observe(img);
       });
     }
-  }
 
-  // ========== EVENT LISTENERS ==========
-  function setupEventListeners() {
-    // Botones prev/next
-    if (prevBtn) prevBtn.addEventListener('click', goToPrev);
-    if (nextBtn) nextBtn.addEventListener('click', goToNext);
+    // ========== EVENT LISTENERS ==========
+    function setupEventListeners() {
+      if (prevBtn) prevBtn.addEventListener('click', goToPrev);
+      if (nextBtn) nextBtn.addEventListener('click', goToNext);
 
-    // Teclado: flechas izquierda/derecha
-    carousel.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        goToPrev();
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        goToNext();
-      }
-    });
-
-    // Scroll nativo: sincroniza estado (throttled con rAF)
-    track.addEventListener('scroll', syncOnScroll, { passive: true });
-
-    // Clic en dots
-    dotsContainer.addEventListener('click', (e) => {
-      const dot = e.target.closest('.carousel__dot');
-      if (!dot) return;
-      const index = parseInt(dot.dataset.index, 10);
-      if (!isNaN(index)) scrollToSlide(index);
-    });
-
-    // Soporte táctil: detectar swipe
-    let touchStartX = 0;
-
-    track.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    track.addEventListener('touchend', (e) => {
-      const touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      const swipeThreshold = 50;
-
-      if (Math.abs(diff) > swipeThreshold) {
-        diff > 0 ? goToNext() : goToPrev();
-      }
-    }, { passive: true });
-
-    // Observer para detectar cuando el carrusel entra en viewport
-    // y marcar el slide inicial como activo
-    const initObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          updateUI(currentIndex);
-          initObserver.disconnect();
+      carousel.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToPrev();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToNext();
         }
       });
-    }, { threshold: 0.1 });
 
-    initObserver.observe(carousel);
-  }
+      track.addEventListener('scroll', syncOnScroll, { passive: true });
 
-  // ========== INICIALIZACIÓN ==========
-  function init() {
+      if (dotsContainer) {
+        dotsContainer.addEventListener('click', (e) => {
+          const dot = e.target.closest('.carousel__dot');
+          if (!dot) return;
+          const index = parseInt(dot.dataset.index, 10);
+          if (!isNaN(index)) scrollToSlide(index);
+        });
+      }
+
+      track.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      track.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          diff > 0 ? goToNext() : goToPrev();
+        }
+      }, { passive: true });
+
+      const initObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            updateUI(currentIndex);
+            initObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.1 });
+
+      initObserver.observe(carousel);
+    }
+
+    // ========== INICIALIZACIÓN DE LA INSTANCIA ==========
     createDots();
     setupEventListeners();
     setupLazyLoading();
+  }
+
+  // ========== INICIALIZACIÓN GLOBAL ==========
+  function init() {
+    // Auto-descubre todos los carruseles que tengan un carousel__track con ID
+    document.querySelectorAll('.carousel__track[id]').forEach(function(track) {
+      initCarousel(track.id);
+    });
   }
 
   if (document.readyState === 'loading') {
