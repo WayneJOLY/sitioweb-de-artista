@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Próximos conciertos y shows de Opak MNG.">
+    <title>Opak MNG - Conciertos</title>
+    <link rel="stylesheet" href="public/assets/css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Ir al contenido principal</a>
+
+    <header class="header">
+        <nav class="navbar" role="navigation" aria-label="Navegación principal">
+            <a href="index.html" class="logo" aria-label="Opak MNG - Inicio">OPAK MNG</a>
+            
+            <button class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="main-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="artist.html">Biografía</a></li>
+                <li><a href="discografia.html">Discografía</a></li>
+                <li><a href="multimedia.html">Multimedia</a></li>
+                <li><a href="conciertos.html" class="active">Conciertos</a></li>
+                <li><a href="blog.html">Noticias</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="hero">
+            <div class="container">
+                <h1>CONCIERTOS</h1>
+                <p>Muévete. Date un gustazo. Baila. Correr. Pero no huyas.</p>
+            </div>
+        </section>
+
+        <!-- Carrusel Scroll Snap para Próximos Shows -->
+        <section class="section upcoming-shows" aria-labelledby="upcoming-title">
+            <div class="container">
+                <h2 id="upcoming-title" class="section-title">PRÓXIMOS SHOWS</h2>
+                
+                <div class="carousel" tabindex="0" aria-label="Carrusel de próximos shows">
+                    <div class="carousel__track" id="upcoming-list" aria-live="polite" aria-atomic="true">
+                        <!-- Slide 1 -->
+                        <article class="carousel__slide">
+                            <img src="https://picsum.photos/800/400?random=20" alt="Fieston 2026" loading="lazy">
+                            <div class="slide__content">
+                                <h3>FIESTON 2026</h3>
+                                <p>📍 Kariblack, Puerto Príncipe Haiti</p>
+                                <p>20:00 | Puertas 19:00</p>
+                            </div>
+                        </article>
+                        
+                        <!-- Slide 2 -->
+                        <article class="carousel__slide">
+                            <img src="https://picsum.photos/800/400?random=21" alt="Miami Music Week" loading="lazy">
+                            <div class="slide__content">
+                                <h3>MIAMI MUSIC WEEK</h3>
+                                <p>📍 Wynwood, Miami FL</p>
+                                <p>21:00 | Puertas 20:00</p>
+                            </div>
+                        </article>
+                        
+                        <!-- Slide 3 -->
+                        <article class="carousel__slide">
+                            <img src="https://picsum.photos/800/400?random=22" alt="Jazz Haiti Fest" loading="lazy">
+                            <div class="slide__content">
+                                <h3>JAZZ HAITI FEST</h3>
+                                <p>📍 Parque Jean-Jacques Dessalines, PAP</p>
+                                <p>19:00 | Puertas 17:00</p>
+                            </div>
+                        </article>
+                        
+                        <!-- Slide 4 -->
+                        <article class="carousel__slide">
+                            <img src="https://picsum.photos/800/400?random=23" alt="Noyau Festival" loading="lazy">
+                            <div class="slide__content">
+                                <h3>NOYAU FESTIVAL</h3>
+                                <p>📍 Palais des Sports, París Francia</p>
+                                <p>20:30 | Puertas 19:30</p>
+                            </div>
+                        </article>
+                        
+                        <!-- Slide 5 -->
+                        <article class="carousel__slide">
+                            <img src="https://picsum.photos/800/400?random=24" alt="Afrobeats Night" loading="lazy">
+                            <div class="slide__content">
+                                <h3>AFROBEATS NIGHT</h3>
+                                <p>📍 O2 Academy, Londres UK</p>
+                                <p>22:00 | Puertas 21:00</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Controles prev/next -->
+                    <div class="carousel__controls">
+                        <button class="carousel__btn prev" aria-label="Diapositiva anterior" aria-controls="upcoming-list">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        <button class="carousel__btn next" aria-label="Siguiente diapositiva" aria-controls="upcoming-list">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Indicadores (dots) -->
+                    <div class="carousel__dots" aria-label="Indicadores de carrusel" aria-controls="upcoming-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section past-shows" aria-labelledby="past-title">
+            <div class="container">
+                <h2 id="past-title" class="section-title">SHOWS PASADOS</h2>
+                <p class="section-subtitle">100+ shows en 5 años. Así we're.</p>
+                
+                <div class="past-events-grid">
+                    <article class="past-event">
+                        <span class="past-date">2025</span>
+                        <h4>NEW YORK LIVE</h4>
+                        <p>Brooklyn, NYC</p>
+                    </article>
+                    <article class="past-event">
+                        <span class="past-date">2025</span>
+                        <h4>TORONTO SOUND</h4>
+                        <p>Toronto, Canadá</p>
+                    </article>
+                    <article class="past-event">
+                        <span class="past-date">2024</span>
+                        <h4>HAITI FEST MIA</h4>
+                        <p>Miami, FL</p>
+                    </article>
+                    <article class="past-event">
+                        <span class="past-date">2024</span>
+                        <h4>PORT AU PRINCE</h4>
+                        <p>PAP, Haiti</p>
+                    </article>
+                    <article class="past-event">
+                        <span class="past-date">2024</span>
+                        <h4>MONTREAL JAZZ</h4>
+                        <p>Montreal, Canadá</p>
+                    </article>
+                    <article class="past-event">
+                        <span class="past-date">2023</span>
+                        <h4>BERLIN NIGHTS</h4>
+                        <p>Berlín, Alemania</p>
+                    </article>
+                    <article class="past-event">
+                        <span class="past-date">2023</span>
+                        <h4>PARIS AFRO</h4>
+                        <p>París, Francia</p>
+                    </article>
+                    <article class="past-event">
+                        <span class="past-date">2023</span>
+                        <h4>KINSHASA BEAT</h4>
+                        <p>Kinshasa, RD Congo</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section booking" aria-labelledby="booking-title">
+            <div class="container">
+                <h2 id="booking-title" class="section-title">CONTRATAR UN SHOW</h2>
+                <p class="section-subtitle">¿Tienes un festival? ¿Tienes una fiesta? ¿Necesitas un rapero que haga vibrar el场? Escríbenos.</p>
+                
+                <div class="booking-info">
+                    <article class="booking-card">
+                        <h3>TARIFA</h3>
+                        <p class="booking-price">$3,000 - $15,000</p>
+                        <p class="booking-note">Varía según ubicación, duración, equipo</p>
+                    </article>
+                    
+                    <article class="booking-card">
+                        <h3>QUÉ INCLUYE</h3>
+                        <ul class="booking-includes">
+                            <li>45-60 minutos de show</li>
+                            <li>Soundcheck</li>
+                            <li>2 músicos adicionales</li>
+                            <li>Producción técnica</li>
+                        </ul>
+                    </article>
+                    
+                    <article class="booking-card">
+                        <h3>CONTACTO</h3>
+                        <p class="booking-contact">booking@opakmng.com</p>
+                        <p class="booking-note">Respuesta en 24-48 horas</p>
+                    </article>
+                </div>
+
+                <div class="booking-cta">
+                    <a href="contact.html" class="btn btn-primary btn-lg">Envia Solicitud</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta" aria-labelledby="cta-title">
+            <div class="container">
+                <h2 id="cta-title">¿PREPARADO PARA MOVERTE?</h2>
+                <p class="cta-subtitle">Cuéntame cómo puedo ayudarte a hacer tu evento exitoso.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">Contratar Show</a>
+                    <a href="mailto:booking@opakmng.com" class="btn btn-secondary">Envia Correo</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-content">
+            <nav aria-label="Navegación del pie">
+                <div class="footer-links">
+                    <a href="index.html">Inicio</a>
+                    <a href="artist.html">Biografía</a>
+                    <a href="multimedia.html">Multimedia</a>
+                    <a href="contact.html">Contacto</a>
+                </div>
+            </nav>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
+            </div>
+            <p class="copyright">&copy; 2026 Opak MNG. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="public/assets/js/main.js"></script>
+</body>
+</html>
