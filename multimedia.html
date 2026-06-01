@@ -6,6 +6,8 @@
     <meta name="description" content="Multimedia de Opak MNG - Videos, galería de fotos y más.">
     <title>Opak MNG - Multimedia</title>
     <link rel="stylesheet" href="public/assets/css/style.css">
+    <link rel="stylesheet" href="public/assets/css/mobile-submenu.css">
+    <link rel="stylesheet" href="public/assets/css/gallery-lightbox.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Ir al contenido principal</a>
@@ -297,65 +299,13 @@
             </div>
         </section>
 
-        <!-- Carrusel Radio Inputs para Galería -->
+        <!-- Lightbox Gallery -->
         <section class="section gallery-section" aria-labelledby="gallery-title">
             <div class="container">
                 <h2 id="gallery-title" class="section-title">GALERÍA</h2>
                 <p class="section-subtitle">Fotos, momentos, recuerdos.</p>
-                
-                <div class="carousel-radio" aria-label="Carrusel de galería">
-                    <!-- Radio inputs para controlar los slides -->
-                    <input type="radio" name="gallery-radio" id="gal-slide1" class="carousel-radio-input" checked>
-                    <input type="radio" name="gallery-radio" id="gal-slide2" class="carousel-radio-input">
-                    <input type="radio" name="gallery-radio" id="gal-slide3" class="carousel-radio-input">
-                    <input type="radio" name="gallery-radio" id="gal-slide4" class="carousel-radio-input">
-                    
-                    <!-- Track de slides -->
-                    <div class="carousel-track">
-                        <!-- Slide 1 -->
-                        <div class="carousel-slide">
-                            <img src="https://picsum.photos/800/600?random=10" alt="Foto de escenario" loading="lazy">
-                            <div class="slide-content">
-                                <h3>Escenario Principal</h3>
-                                <p>Momento épico en el concierto central del festival.</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Slide 2 -->
-                        <div class="carousel-slide">
-                            <img src="https://picsum.photos/800/600?random=11" alt="Foto backstage 1" loading="lazy">
-                            <div class="slide-content">
-                                <h3>Backstage Acceso Total</h3>
-                                <p>Preparación íntima antes de salir al escenario.</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Slide 3 -->
-                        <div class="carousel-slide">
-                            <img src="https://picsum.photos/800/600?random=12" alt="Foto en vivo 1" loading="lazy">
-                            <div class="slide-content">
-                                <h3>Concierto en Vivo</h3>
-                                <p>Conexión directa con el público en cada presentación.</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Slide 4 -->
-                        <div class="carousel-slide">
-                            <img src="https://picsum.photos/800/600?random=13" alt="Foto portraits 1" loading="lazy">
-                            <div class="slide-content">
-                                <h3>Retratos Artísticos</h3>
-                                <p>Expressions that tell stories beyond words.</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Dots para navegación manual -->
-                    <div class="carousel-dots">
-                        <label for="gal-slide1" class="carousel-dot dot1" aria-label="Ir a slide 1"></label>
-                        <label for="gal-slide2" class="carousel-dot dot2" aria-label="Ir a slide 2"></label>
-                        <label for="gal-slide3" class="carousel-dot dot3" aria-label="Ir a slide 3"></label>
-                        <label for="gal-slide4" class="carousel-dot dot4" aria-label="Ir a slide 4"></label>
-                    </div>
+                <div class="gallery-lightbox">
+                    <div class="gallery-lightbox__grid" id="gallery-grid" role="region" aria-label="Galería de imágenes"></div>
                 </div>
             </div>
         </section>
@@ -395,5 +345,7 @@
 
     <script src="public/assets/js/main.js"></script>
     <script src="public/assets/js/carrusel.js"></script>
+    <script src="public/assets/js/gallery-lightbox.js"></script>
+    <script src="public/assets/js/mobile-submenu.js"></script>
 </body>
 </html>
